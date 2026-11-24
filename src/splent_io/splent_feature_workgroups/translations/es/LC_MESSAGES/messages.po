@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-24 22:44+0000\n"
+"POT-Creation-Date: 2026-11-24 22:56+0000\n"
 "PO-Revision-Date: 2026-11-24 22:13+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -164,8 +164,8 @@ msgstr "Nombre"
 
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/admin.html:37
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/new.html:16
-msgid "Computational pathology"
-msgstr "Patología computacional"
+msgid "My team"
+msgstr "Mi equipo"
 
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/admin.html:40
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/new.html:19

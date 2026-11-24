@@ -13,11 +13,11 @@
     <div class="row g-2">
         <div class="col-sm-7">
             <label class="form-label fw-semibold small" for="wg-new-name">{{ _('Name') }}</label>
-            <input class="form-control" id="wg-new-name" name="name" value="{{ values.name }}" required maxlength="120" placeholder="{{ _('Computational pathology') }}">
+            <input class="form-control" id="wg-new-name" name="name" value="{{ values.name }}" required maxlength="120" placeholder="{{ _('My team') }}">
         </div>
         <div class="col-sm-5">
             <label class="form-label fw-semibold small" for="wg-new-slug">{{ _('Short name') }}</label>
-            <input class="form-control" id="wg-new-slug" name="slug" value="{{ values.slug }}" maxlength="40" pattern="[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]" placeholder="cpath">
+            <input class="form-control" id="wg-new-slug" name="slug" value="{{ values.slug }}" maxlength="40" pattern="[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]" placeholder="my-team">
             <div class="form-text">{{ _('Lower case, digits and hyphens. It never changes: folders are named after it.') }}</div>
         </div>
     </div>

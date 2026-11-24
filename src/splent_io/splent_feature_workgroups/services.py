@@ -66,7 +66,7 @@ def is_admin(user) -> bool:
 
 
 def slug_from(name: str) -> str:
-    """A slug suggested by a name: «Patología computacional» → patologia-computacional."""
+    """A slug suggested by a name: «Mi equipo de trabajo» → mi-equipo-de-trabajo."""
     import unicodedata
 
     plain = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore")
