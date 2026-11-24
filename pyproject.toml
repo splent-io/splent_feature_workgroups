@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_workgroups"
-version = "0.1.1"
+version = "0.2.0"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -43,7 +43,7 @@ description = "Workgroups: people who work on the same thing; whoever makes one 
 archetype = "full"
 
 [tool.splent.contract.provides]
-routes     = ["/admin/workgroups", "/workgroups", "/workgroups/new", "/workgroups/<slug>", "/workgroups/<slug>/delete", "/workgroups/<slug>/edit", "/workgroups/<slug>/members", "/workgroups/<slug>/members/<int:user_id>/remove", "/workgroups/<slug>/members/<int:user_id>/role"]
+routes     = ["/admin/workgroups", "/workgroups", "/workgroups/<slug>", "/workgroups/<slug>/delete", "/workgroups/<slug>/edit", "/workgroups/<slug>/members", "/workgroups/<slug>/members/<int:user_id>/remove", "/workgroups/<slug>/members/<int:user_id>/role", "/workgroups/new"]
 blueprints = ["workgroups_bp"]
 models     = ["Workgroup", "WorkgroupMember"]
 commands   = ["list"]
@@ -63,7 +63,7 @@ signals  = ["user-deleting"]
 
 [tool.splent.contract.extensible]
 services  = ["WorkgroupsService"]
-templates = ["workgroups/admin.html", "workgroups/group.html", "workgroups/mine.html"]
+templates = ["workgroups/admin.html", "workgroups/group.html", "workgroups/mine.html", "workgroups/new.html"]
 models    = ["Workgroup", "WorkgroupMember"]
 hooks     = []
 routes    = true
