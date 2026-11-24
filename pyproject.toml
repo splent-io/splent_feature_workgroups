@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=80.3.1", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "splent_feature_workgroups"
+version = "0.0.1"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "LGPL-3.0-or-later"
+license-files = ["COPYING", "COPYING.LESSER"]
+
+dependencies = [
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+exclude = ["*.tests", "*.tests.*"]
+
+[tool.setuptools.package-data]
+"splent_io.splent_feature_workgroups" = [
+    "assets/vendor/**/LICENSE*",
+    "assets/vendor/**/*.LICENSE*",
+    "assets/vendor/**/NOTICE*",
+    "assets/vendor/**/notices.txt",
+    "assets/vendor/**/license.md",
+    "assets/js/**/LICENSE*",
+    "assets/js/**/*.LICENSE*",
+    "assets/js/**/NOTICE*",
+    "assets/js/**/notices.txt",
+    "assets/js/**/license.md",
+]
+
+[tool.splent]
+cli_version = "1.69.1"
+
+[tool.splent.contract]
+description = "workgroups feature"
+
+[tool.splent.contract.provides]
+routes = ["/workgroups"]
+blueprints = ["workgroups_bp"]
+models = []
+commands = []
+
+[tool.splent.contract.requires]
+features = []
+env_vars = []
+
+[tool.splent.contract.extensible]
+services = []
+templates = []
+models = []
+hooks = []
+routes = false
+
+[tool.splent.config]
