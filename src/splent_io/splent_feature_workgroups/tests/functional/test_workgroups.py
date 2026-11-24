@@ -311,7 +311,10 @@ def test_other_features_hang_sections_on_a_group(test_client, people):
     def nothing(group, viewer):
         return None
 
-    for render in (broken, nothing, data):
+    def plain(group, viewer):
+        return "<p id='plain-section'>a template's output</p>"
+
+    for render in (broken, nothing, data, plain):
         register_group_section(render)
     try:
         _as(test_client, "ada@us.es")
@@ -321,7 +324,7 @@ def test_other_features_hang_sections_on_a_group(test_client, people):
             response
         )
     finally:
-        for render in (broken, nothing, data):
+        for render in (broken, nothing, data, plain):
             remove_group_section(render)
     assert all(r is not data for _o, r in services._sections)
 

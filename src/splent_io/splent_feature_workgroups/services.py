@@ -11,6 +11,7 @@ import re
 
 from flask import current_app
 from flask_babel import gettext as _
+from markupsafe import Markup
 from splent_framework.db import db
 from splent_framework.roles import ADMIN_ROLES
 from splent_framework.services.BaseService import BaseService
@@ -54,7 +55,9 @@ def group_sections(group, viewer) -> list:
             current_app.logger.exception("a workgroup section failed")
             continue
         if html:
-            out.append(html)
+            # A template's output (a str) is HTML too: features are trusted
+            # to render theirs with autoescaping, as render_template does.
+            out.append(html if isinstance(html, Markup) else Markup(html))
     return out
 
 
