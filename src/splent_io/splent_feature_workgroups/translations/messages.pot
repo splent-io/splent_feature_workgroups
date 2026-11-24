@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-24 22:13+0000\n"
+"POT-Creation-Date: 2026-11-24 22:44+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,14 +17,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: src/splent_io/splent_feature_workgroups/__init__.py:25
+#: src/splent_io/splent_feature_workgroups/__init__.py:26
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/group.html:11
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/mine.html:3
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/mine.html:8
 msgid "My groups"
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/__init__.py:34
+#: src/splent_io/splent_feature_workgroups/__init__.py:35
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/admin.html:3
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/admin.html:7
 msgid "Workgroups"
@@ -45,79 +45,80 @@ msgstr ""
 msgid "Member"
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/routes.py:77
+#: src/splent_io/splent_feature_workgroups/routes.py:78
 #, python-format
 msgid "%(email)s is in %(group)s now."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/routes.py:102
+#: src/splent_io/splent_feature_workgroups/routes.py:103
 #, python-format
 msgid "You have left %(group)s."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/routes.py:104
+#: src/splent_io/splent_feature_workgroups/routes.py:105
 msgid "Taken out of the group."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/routes.py:117
+#: src/splent_io/splent_feature_workgroups/routes.py:118
 msgid "Role changed."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/routes.py:132
-msgid "Group saved."
-msgstr ""
-
-#: src/splent_io/splent_feature_workgroups/routes.py:143
-#, python-format
-msgid "Group %(group)s deleted."
-msgstr ""
-
-#: src/splent_io/splent_feature_workgroups/routes.py:163
+#: src/splent_io/splent_feature_workgroups/routes.py:140
+#: src/splent_io/splent_feature_workgroups/routes.py:193
 #, python-format
 msgid "Group %(group)s created."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/services.py:116
-#: src/splent_io/splent_feature_workgroups/services.py:160
+#: src/splent_io/splent_feature_workgroups/routes.py:160
+msgid "Group saved."
+msgstr ""
+
+#: src/splent_io/splent_feature_workgroups/routes.py:171
+#, python-format
+msgid "Group %(group)s deleted."
+msgstr ""
+
+#: src/splent_io/splent_feature_workgroups/services.py:126
+#: src/splent_io/splent_feature_workgroups/services.py:170
 #, python-format
 msgid "Nobody has an account with %(email)s."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/services.py:136
-#: src/splent_io/splent_feature_workgroups/services.py:202
+#: src/splent_io/splent_feature_workgroups/services.py:146
+#: src/splent_io/splent_feature_workgroups/services.py:212
 msgid "Give the group a name."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/services.py:162
+#: src/splent_io/splent_feature_workgroups/services.py:172
 msgid "Write the address of their account."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/services.py:165
+#: src/splent_io/splent_feature_workgroups/services.py:175
 #, python-format
 msgid "%(email)s is already in the group."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/services.py:176
-#: src/splent_io/splent_feature_workgroups/services.py:188
+#: src/splent_io/splent_feature_workgroups/services.py:186
+#: src/splent_io/splent_feature_workgroups/services.py:198
 msgid "That person is not in the group."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/services.py:178
-#: src/splent_io/splent_feature_workgroups/services.py:192
+#: src/splent_io/splent_feature_workgroups/services.py:188
+#: src/splent_io/splent_feature_workgroups/services.py:202
 msgid "The group would be left without a lead: name another first."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/services.py:190
+#: src/splent_io/splent_feature_workgroups/services.py:200
 msgid "That role does not exist."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/services.py:206
+#: src/splent_io/splent_feature_workgroups/services.py:216
 msgid ""
 "The short name takes lower case letters, digits and hyphens, 2 to 40 of "
 "them."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/services.py:211
+#: src/splent_io/splent_feature_workgroups/services.py:221
 #, python-format
 msgid "There is a group called %(slug)s already."
 msgstr ""
@@ -147,23 +148,31 @@ msgid "No group yet."
 msgstr ""
 
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/admin.html:31
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/mine.html:13
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/mine.html:39
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/new.html:3
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/new.html:7
 msgid "New group"
 msgstr ""
 
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/admin.html:36
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/group.html:80
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/new.html:15
 msgid "Name"
 msgstr ""
 
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/admin.html:37
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/new.html:16
 msgid "Computational pathology"
 msgstr ""
 
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/admin.html:40
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/new.html:19
 msgid "Short name"
 msgstr ""
 
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/admin.html:42
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/new.html:21
 msgid ""
 "Lower case, digits and hyphens. It never changes: folders are named after"
 " it."
@@ -171,6 +180,7 @@ msgstr ""
 
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/admin.html:46
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/group.html:84
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/new.html:25
 msgid "Description"
 msgstr ""
 
@@ -179,6 +189,7 @@ msgid "the address of their account; empty, you"
 msgstr ""
 
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/admin.html:53
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/new.html:29
 msgid "Create group"
 msgstr ""
 
@@ -263,22 +274,36 @@ msgstr ""
 msgid "The groups you work in: their people, and what each group shares."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/templates/workgroups/mine.html:11
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/mine.html:12
 msgid "All groups"
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/templates/workgroups/mine.html:26
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/mine.html:29
 #, python-format
 msgid "%(num)d person"
 msgid_plural "%(num)d people"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/splent_io/splent_feature_workgroups/templates/workgroups/mine.html:34
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/mine.html:37
 msgid "You are in no group yet."
 msgstr ""
 
-#: src/splent_io/splent_feature_workgroups/templates/workgroups/mine.html:35
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/mine.html:38
 msgid "The lead of a group adds you with the address of your account."
+msgstr ""
+
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/mine.html:38
+msgid "Or make one and invite your people."
+msgstr ""
+
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/new.html:8
+msgid ""
+"You will lead it: you add and take out its people, by the address of "
+"their account."
+msgstr ""
+
+#: src/splent_io/splent_feature_workgroups/templates/workgroups/new.html:30
+msgid "Back"
 msgstr ""
 

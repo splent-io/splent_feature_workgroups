@@ -42,6 +42,7 @@ def mine():
         "workgroups/mine.html",
         groups=workgroups.groups_of(current_user),
         admin=is_admin(current_user),
+        can_create=workgroups.can_create(current_user),
         action_form=ActionForm(),
     )
 
@@ -118,10 +119,37 @@ def set_role(slug, user_id):
     return redirect(url_for("workgroups.group", slug=g.slug))
 
 
+@workgroups_bp.route("/workgroups/new", methods=["GET", "POST"])
+@login_required
+def new():
+    """Make a group, as its lead (WORKGROUPS_CREATORS says who may)."""
+    if not workgroups.can_create(current_user):
+        abort(403)
+    values = {"name": "", "slug": "", "description": ""}
+    status = 200
+    if request.method == "POST":
+        _checked()
+        values = {k: request.form.get(k, "") for k in values}
+        g, errors = workgroups.create(
+            values["name"],
+            values["slug"],
+            values["description"],
+            creator=current_user._get_current_object(),
+        )
+        if not errors:
+            flash(_("Group %(group)s created.", group=g.name), "success")
+            return redirect(url_for("workgroups.group", slug=g.slug))
+        _flash_all(errors)
+        status = 400
+    return render_template(
+        "workgroups/new.html", values=values, action_form=ActionForm()
+    ), status
+
+
 @workgroups_bp.route("/workgroups/<slug>/edit", methods=["POST"])
-@role_required(*ADMIN_ROLES)
+@login_required
 def edit(slug):
-    g = _group_or_404(slug)
+    g = _group_or_404(slug, manage=True)
     _checked()
     errors = workgroups.update(
         g, request.form.get("name", ""), request.form.get("description", "")
@@ -134,14 +162,16 @@ def edit(slug):
 
 
 @workgroups_bp.route("/workgroups/<slug>/delete", methods=["POST"])
-@role_required(*ADMIN_ROLES)
+@login_required
 def delete(slug):
-    g = _group_or_404(slug)
+    g = _group_or_404(slug, manage=True)
     _checked()
     name = g.name
     workgroups.delete(g)
     flash(_("Group %(group)s deleted.", group=name), "success")
-    return redirect(url_for("workgroups.admin"))
+    if is_admin(current_user):
+        return redirect(url_for("workgroups.admin"))
+    return redirect(url_for("workgroups.mine"))
 
 
 @workgroups_bp.route("/admin/workgroups", methods=["GET", "POST"])

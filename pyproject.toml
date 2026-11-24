@@ -39,11 +39,11 @@ exclude = ["*.tests", "*.tests.*"]
 cli_version = "1.69.1"
 
 [tool.splent.contract]
-description = "Workgroups: people who work on the same thing, led by someone who adds and takes out people; other features hang what a group shares on its page"
+description = "Workgroups: people who work on the same thing; whoever makes one leads it and adds and takes out people; other features hang what a group shares on its page"
 archetype = "full"
 
 [tool.splent.contract.provides]
-routes     = ["/admin/workgroups", "/workgroups", "/workgroups/<slug>", "/workgroups/<slug>/delete", "/workgroups/<slug>/edit", "/workgroups/<slug>/members", "/workgroups/<slug>/members/<int:user_id>/remove", "/workgroups/<slug>/members/<int:user_id>/role"]
+routes     = ["/admin/workgroups", "/workgroups", "/workgroups/new", "/workgroups/<slug>", "/workgroups/<slug>/delete", "/workgroups/<slug>/edit", "/workgroups/<slug>/members", "/workgroups/<slug>/members/<int:user_id>/remove", "/workgroups/<slug>/members/<int:user_id>/role"]
 blueprints = ["workgroups_bp"]
 models     = ["Workgroup", "WorkgroupMember"]
 commands   = ["list"]
@@ -58,7 +58,7 @@ list = { usage = "", help = "List the workgroups with their leads and how many p
 
 [tool.splent.contract.requires]
 features = ["auth"]
-env_vars = []
+env_vars = ["WORKGROUPS_CREATORS"]
 signals  = ["user-deleting"]
 
 [tool.splent.contract.extensible]
@@ -69,3 +69,4 @@ hooks     = []
 routes    = true
 
 [tool.splent.config]
+WORKGROUPS_CREATORS = "everyone"

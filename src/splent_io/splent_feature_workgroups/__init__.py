@@ -1,7 +1,8 @@
 """workgroups: people who work on the same thing.
 
-An administrator makes a group and names its lead; the leads add and take
-out people by the address of their account. Each group has a page with its
+Anyone signed in makes a group and leads it (WORKGROUPS_CREATORS=admins
+leaves it to administrators, who may name another lead); the leads add and
+take out people by the address of their account, and edit or delete it. Each group has a page with its
 people, where other features hang what the group has (a folder of data, an
 environment): see services.register_group_section. Other features ask
 WorkgroupsService.groups_of(user) whom a group has, and listen to
@@ -27,7 +28,7 @@ def init_feature(app):
         icon="briefcase",
         section="account",
         order=40,
-        match=("workgroups.mine", "workgroups.group"),
+        match=("workgroups.mine", "workgroups.group", "workgroups.new"),
     )
     register_menu_item(
         "workgroups_admin",

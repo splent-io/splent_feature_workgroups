@@ -38,7 +38,7 @@
         </div>
         <div class="col-sm-5">
             <label class="form-label fw-semibold small" for="wg-new-slug">{{ _('Short name') }}</label>
-            <input class="form-control" id="wg-new-slug" name="slug" value="{{ values.slug }}" maxlength="40" pattern="[a-z0-9][a-z0-9-]*[a-z0-9]" placeholder="cpath">
+            <input class="form-control" id="wg-new-slug" name="slug" value="{{ values.slug }}" maxlength="40" pattern="[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]" placeholder="cpath">
             <div class="form-text">{{ _('Lower case, digits and hyphens. It never changes: folders are named after it.') }}</div>
         </div>
     </div>

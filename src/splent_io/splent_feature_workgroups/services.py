@@ -95,6 +95,13 @@ class WorkgroupsService(BaseService):
     def can_see(self, user, group) -> bool:
         return is_admin(user) or group.membership_of(user) is not None
 
+    def can_create(self, user) -> bool:
+        """WORKGROUPS_CREATORS: everyone signed in, or administrators only."""
+        if user is None or not user.is_authenticated:
+            return False
+        who = str(current_app.config.get("WORKGROUPS_CREATORS") or "everyone")
+        return is_admin(user) or who.strip().lower() != "admins"
+
     def can_manage(self, user, group) -> bool:
         """Administrators, and the group's leads."""
         if is_admin(user):

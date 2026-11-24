@@ -8,7 +8,10 @@
         <h1 class="h2 mb-1"><b>{{ _('My groups') }}</b></h1>
         <p class="text-muted mb-0">{{ _('The groups you work in: their people, and what each group shares.') }}</p>
     </div>
-    {% if admin %}<a class="btn btn-primary" href="{{ url_for('workgroups.admin') }}">{{ _('All groups') }}</a>{% endif %}
+    <div class="d-flex flex-wrap gap-2">
+        {% if admin %}<a class="btn btn-outline-secondary" href="{{ url_for('workgroups.admin') }}">{{ _('All groups') }}</a>{% endif %}
+        {% if can_create %}<a class="btn btn-primary" href="{{ url_for('workgroups.new') }}">{{ _('New group') }}</a>{% endif %}
+    </div>
 </div>
 
 {% if groups %}
@@ -32,7 +35,8 @@
 {% else %}
 <div class="empty-state">
     <p class="empty-state__title">{{ _('You are in no group yet.') }}</p>
-    <p class="text-muted small mb-0">{{ _('The lead of a group adds you with the address of your account.') }}</p>
+    <p class="text-muted small mb-0">{{ _('The lead of a group adds you with the address of your account.') }}{% if can_create %} {{ _('Or make one and invite your people.') }}{% endif %}</p>
+    {% if can_create %}<div class="empty-state__actions"><a class="btn btn-primary btn-sm" href="{{ url_for('workgroups.new') }}">{{ _('New group') }}</a></div>{% endif %}
 </div>
 {% endif %}
 {% endblock %}

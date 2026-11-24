@@ -126,11 +126,60 @@ def test_a_lead_without_an_account_is_refused(test_client, people):
     assert _group(test_client) is None
 
 
-def test_only_administrators_make_groups(test_client, people):
+def test_the_administrators_list_is_for_administrators(test_client, people):
     people("ada@us.es")
     _as(test_client, "ada@us.es")
     assert test_client.get("/admin/workgroups").status_code in (302, 403)
     assert _create(test_client, lead="").status_code in (302, 403)
+    assert _group(test_client) is None
+
+
+def _make(client, name="Computational pathology", slug="cpath"):
+    return client.post(
+        "/workgroups/new", data={"name": name, "slug": slug, "description": "Slides."}
+    )
+
+
+def test_anyone_makes_a_group_and_leads_it(test_client, people):
+    people("ada@us.es")
+    _as(test_client, "ada@us.es")
+    assert 'href="/workgroups/new"' in _html(test_client.get("/workgroups"))
+    response = _make(test_client)
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/workgroups/cpath")
+    assert _group(test_client)["people"] == [("ada@us.es", LEAD)]
+    page = _html(test_client.get("/workgroups/cpath"))
+    assert "Add someone" in page and "Delete group" in page
+
+
+def test_a_group_made_by_hand_says_what_is_wrong(test_client, people):
+    people("ada@us.es")
+    _as(test_client, "ada@us.es")
+    response = _make(test_client, slug="no good")
+    assert response.status_code == 400
+    assert "lower case letters" in _html(response)
+    assert 'value="Computational pathology"' in _html(response)
+
+
+def test_the_product_can_leave_making_groups_to_administrators(
+    test_client, people, test_app, monkeypatch
+):
+    monkeypatch.setitem(test_app.config, "WORKGROUPS_CREATORS", "admins")
+    people("ada@us.es", boss=BOSS)
+    _as(test_client, "ada@us.es")
+    assert 'href="/workgroups/new"' not in _html(test_client.get("/workgroups"))
+    assert test_client.get("/workgroups/new").status_code == 403
+    assert _make(test_client).status_code == 403
+    _as(test_client, "boss@us.es")
+    assert _make(test_client).status_code == 302
+
+
+def test_the_lead_who_deletes_goes_back_to_my_groups(test_client, people):
+    people("ada@us.es")
+    _as(test_client, "ada@us.es")
+    _make(test_client)
+    response = test_client.post("/workgroups/cpath/delete")
+    assert response.headers["Location"].endswith("/workgroups")
     assert _group(test_client) is None
 
 
@@ -274,18 +323,21 @@ def test_a_group_never_runs_out_of_leads(test_client, people):
     ]
 
 
-def test_the_administrator_edits_and_deletes_a_group(test_client, people):
+def test_the_lead_and_the_administrator_edit_and_delete_a_group(test_client, people):
     _cpath(test_client, people, "ada@us.es")
-    _as(test_client, "jorge@us.es")
-    assert test_client.post(
-        "/workgroups/cpath/edit", data={"name": "X"}
-    ).status_code in (302, 403)
+    _as(test_client, "ada@us.es")  # a member does not
+    assert (
+        test_client.post("/workgroups/cpath/edit", data={"name": "X"}).status_code
+        == 403
+    )
+    assert test_client.post("/workgroups/cpath/delete").status_code == 403
     assert _group(test_client)["name"] == "Computational pathology"
-    _as(test_client, "boss@us.es")
+    _as(test_client, "jorge@us.es")
     test_client.post(
         "/workgroups/cpath/edit", data={"name": "CPath", "description": "WSI"}
     )
     assert _group(test_client)["name"] == "CPath"
+    _as(test_client, "boss@us.es")
     response = test_client.post("/workgroups/cpath/delete")
     assert response.headers["Location"].endswith("/admin/workgroups")
     assert _group(test_client) is None

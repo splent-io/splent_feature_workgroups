@@ -19,7 +19,8 @@ import os  # noqa: F401
 def inject_config(app):
     app.config.update(
         {
-            # Add your feature's env vars here, e.g.:
-            # "WORKGROUPS_PATH": os.getenv("WORKGROUPS_PATH", "workgroups"),
+            # Who makes groups: "everyone" signed in (they lead what they
+            # make) or "admins" only. Anything else counts as everyone.
+            "WORKGROUPS_CREATORS": os.getenv("WORKGROUPS_CREATORS", "everyone"),
         }
     )

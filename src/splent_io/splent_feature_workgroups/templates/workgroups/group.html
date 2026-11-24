@@ -72,7 +72,7 @@
 </form>
 {% endif %}
 
-{% if admin %}
+{% if manage %}
 <h2 class="h5 mb-3">{{ _('Group') }}</h2>
 <form method="POST" action="{{ url_for('workgroups.edit', slug=group.slug) }}" class="mb-3" style="max-width: 44rem">
     {{ action_form.csrf_token }}
