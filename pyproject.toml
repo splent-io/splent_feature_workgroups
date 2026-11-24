@@ -39,23 +39,33 @@ exclude = ["*.tests", "*.tests.*"]
 cli_version = "1.69.1"
 
 [tool.splent.contract]
-description = "workgroups feature"
+description = "Workgroups: people who work on the same thing, led by someone who adds and takes out people; other features hang what a group shares on its page"
+archetype = "full"
 
 [tool.splent.contract.provides]
-routes = ["/workgroups"]
+routes     = ["/workgroups", "/workgroups/<slug>", "/workgroups/<slug>/members", "/workgroups/<slug>/members/<int:user_id>/remove", "/workgroups/<slug>/members/<int:user_id>/role", "/workgroups/<slug>/edit", "/workgroups/<slug>/delete", "/admin/workgroups"]
 blueprints = ["workgroups_bp"]
-models = []
-commands = []
+models     = ["Workgroup", "WorkgroupMember"]
+commands   = ["list"]
+hooks      = []
+services   = ["WorkgroupsService"]
+signals    = ["workgroup-member-added", "workgroup-member-removed"]
+translations = ["es"]
+docker     = []
+
+[tool.splent.contract.provides.commands_help]
+list = { usage = "", help = "List the workgroups with their leads and how many people each has." }
 
 [tool.splent.contract.requires]
-features = []
+features = ["auth"]
 env_vars = []
+signals  = ["user-deleting"]
 
 [tool.splent.contract.extensible]
-services = []
-templates = []
-models = []
-hooks = []
-routes = false
+services  = ["WorkgroupsService"]
+templates = ["workgroups/mine.html", "workgroups/group.html", "workgroups/admin.html"]
+models    = ["Workgroup", "WorkgroupMember"]
+hooks     = []
+routes    = true
 
 [tool.splent.config]

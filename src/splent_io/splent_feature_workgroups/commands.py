@@ -1,21 +1,22 @@
-"""
-CLI commands contributed by splent_feature_workgroups.
-
-These commands are auto-discovered by the framework and exposed in the
-SPLENT CLI under the ``feature:workgroups`` group.
-
-Usage::
-
-    splent feature:workgroups hello
-"""
+"""``splent feature:workgroups list``: the groups, their leads and size."""
 
 import click
 
 
-@click.command("hello")
-def hello():
-    """An example command. Replace it with your own."""
-    click.echo("  Hello from splent_feature_workgroups!")
+@click.command("list")
+def list_groups():
+    """List the workgroups with their leads and how many people each has."""
+    from splent_io.splent_feature_workgroups.services import WorkgroupsService
+
+    groups = WorkgroupsService().all()
+    if not groups:
+        click.echo("  No workgroup yet.")
+        return
+    for g in groups:
+        leads = ", ".join(u.email or "?" for u in g.leads) or "-"
+        click.echo(
+            f"  {g.slug:<20} {g.name}  ({len(g.memberships)} people; lead: {leads})"
+        )
 
 
-cli_commands = [hello]
+cli_commands = [list_groups]

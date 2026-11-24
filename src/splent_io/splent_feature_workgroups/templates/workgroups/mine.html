@@ -1,0 +1,38 @@
+{% extends shell('app') %}
+
+{% block title %}{{ _('My groups') }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4">
+    <div>
+        <h1 class="h2 mb-1"><b>{{ _('My groups') }}</b></h1>
+        <p class="text-muted mb-0">{{ _('The groups you work in: their people, and what each group shares.') }}</p>
+    </div>
+    {% if admin %}<a class="btn btn-primary" href="{{ url_for('workgroups.admin') }}">{{ _('All groups') }}</a>{% endif %}
+</div>
+
+{% if groups %}
+<div class="row g-3">
+    {% for g in groups %}
+    {% set m = g.membership_of(current_user) %}
+    <div class="col-md-6 col-xl-4">
+        <a class="card h-100 text-reset text-decoration-none" href="{{ url_for('workgroups.group', slug=g.slug) }}">
+            <div class="card-body">
+                <div class="d-flex justify-content-between gap-2 mb-1">
+                    <b>{{ g.name }}</b>
+                    {% if m %}<span class="badge {{ 'bg-primary' if m.role == 'lead' else 'bg-secondary' }}">{{ m.role_label }}</span>{% endif %}
+                </div>
+                {% if g.description %}<p class="small text-muted mb-2">{{ g.description|truncate(160) }}</p>{% endif %}
+                <p class="small mb-0">{{ ngettext('%(num)d person', '%(num)d people', g.memberships|length) }}</p>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <p class="empty-state__title">{{ _('You are in no group yet.') }}</p>
+    <p class="text-muted small mb-0">{{ _('The lead of a group adds you with the address of your account.') }}</p>
+</div>
+{% endif %}
+{% endblock %}

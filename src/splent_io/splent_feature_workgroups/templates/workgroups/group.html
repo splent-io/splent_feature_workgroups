@@ -1,0 +1,96 @@
+{% extends shell('app') %}
+
+{% block title %}{{ group.name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4">
+    <div>
+        <h1 class="h2 mb-1"><b>{{ group.name }}</b> <code class="small fw-normal">{{ group.slug }}</code></h1>
+        {% if group.description %}<p class="text-muted mb-0" style="white-space: pre-line">{{ group.description }}</p>{% endif %}
+    </div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('workgroups.mine') }}">{{ _('My groups') }}</a>
+</div>
+
+{# What other features give the group (its data, its environment). #}
+{% for html in sections %}{{ html }}{% endfor %}
+
+<h2 class="h5 mb-3">{{ _('People') }} <span class="badge bg-secondary">{{ group.memberships|length }}</span></h2>
+<div class="table-responsive mb-4">
+<table class="table table-hover align-middle table-cards">
+    <thead class="table-dark"><tr><th>{{ _('Person') }}</th><th>{{ _('Role') }}</th><th class="text-end"></th></tr></thead>
+    <tbody>
+    {% for m in group.memberships %}
+        <tr>
+            <td data-label="{{ _('Person') }}">{{ m.user.email or '—' }}{% if m.user_id == current_user.id %} <span class="text-muted small">({{ _('you') }})</span>{% endif %}</td>
+            <td data-label="{{ _('Role') }}">
+                {% if manage %}
+                <form method="POST" action="{{ url_for('workgroups.set_role', slug=group.slug, user_id=m.user_id) }}" class="d-flex gap-2 m-0" style="max-width: 16rem">
+                    {{ action_form.csrf_token }}
+                    <select class="form-select form-select-sm" name="role" aria-label="{{ _('Role') }}">
+                        {% for r in roles %}<option value="{{ r }}"{% if r == m.role %} selected{% endif %}>{{ _('Lead') if r == 'lead' else _('Member') }}</option>{% endfor %}
+                    </select>
+                    <button class="btn btn-outline-primary btn-sm" type="submit">{{ _('Save') }}</button>
+                </form>
+                {% else %}
+                <span class="badge {{ 'bg-primary' if m.role == 'lead' else 'bg-secondary' }}">{{ m.role_label }}</span>
+                {% endif %}
+            </td>
+            <td class="text-end table-cards__actions">
+                {% if manage or m.user_id == current_user.id %}
+                {% set leaving = m.user_id == current_user.id %}
+                <form method="POST" action="{{ url_for('workgroups.remove_member', slug=group.slug, user_id=m.user_id) }}" class="m-0"
+                      data-confirm-tone="danger" data-confirm-title="{{ _('Leave the group') if leaving else _('Take out of the group') }}"
+                      data-confirm-button="{{ _('Leave') if leaving else _('Take out') }}"
+                      data-confirm="{{ _('You will no longer be in %(group)s.', group=group.name) if leaving else _('%(email)s will no longer be in %(group)s.', email=m.user.email, group=group.name) }}">
+                    {{ action_form.csrf_token }}
+                    <button class="btn btn-outline-danger btn-sm" type="submit">{{ _('Leave') if leaving else _('Take out') }}</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% if manage %}
+<h2 class="h5 mb-2">{{ _('Add someone') }}</h2>
+<p class="text-muted small mb-3">{{ _('With the address of their account on this site. A lead can add and take out people.') }}</p>
+<form method="POST" action="{{ url_for('workgroups.add_member', slug=group.slug) }}" class="row g-2 align-items-end mb-5" style="max-width: 44rem">
+    {{ action_form.csrf_token }}
+    <div class="col-sm-7">
+        <label class="form-label fw-semibold small" for="wg-email">{{ _('Address') }}</label>
+        <input class="form-control" type="email" id="wg-email" name="email" required autocomplete="off" placeholder="nombre@us.es">
+    </div>
+    <div class="col-sm-3">
+        <label class="form-label fw-semibold small" for="wg-role">{{ _('Role') }}</label>
+        <select class="form-select" id="wg-role" name="role">
+            {% for r in roles %}<option value="{{ r }}">{{ _('Lead') if r == 'lead' else _('Member') }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="col-sm-2"><button class="btn btn-primary w-100" type="submit">{{ _('Add') }}</button></div>
+</form>
+{% endif %}
+
+{% if admin %}
+<h2 class="h5 mb-3">{{ _('Group') }}</h2>
+<form method="POST" action="{{ url_for('workgroups.edit', slug=group.slug) }}" class="mb-3" style="max-width: 44rem">
+    {{ action_form.csrf_token }}
+    <div class="mb-2">
+        <label class="form-label fw-semibold small" for="wg-name">{{ _('Name') }}</label>
+        <input class="form-control" id="wg-name" name="name" value="{{ group.name }}" required maxlength="120">
+    </div>
+    <div class="mb-2">
+        <label class="form-label fw-semibold small" for="wg-description">{{ _('Description') }}</label>
+        <textarea class="form-control" id="wg-description" name="description" rows="3">{{ group.description }}</textarea>
+    </div>
+    <button class="btn btn-outline-primary" type="submit">{{ _('Save') }}</button>
+</form>
+<form method="POST" action="{{ url_for('workgroups.delete', slug=group.slug) }}" class="pt-3 border-top" style="max-width: 44rem"
+      data-confirm-tone="danger" data-confirm-title="{{ _('Delete group') }}" data-confirm-button="{{ _('Delete group') }}"
+      data-confirm="{{ _('%(group)s and its list of people go. Their accounts and their files stay.', group=group.name) }}">
+    {{ action_form.csrf_token }}
+    <button class="btn btn-outline-danger btn-sm" type="submit">{{ _('Delete group') }}</button>
+</form>
+{% endif %}
+{% endblock %}

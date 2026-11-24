@@ -1,19 +1,27 @@
+"""What happens to a workgroup's people, for other features to act on.
+
+``workgroup-member-added``
+    Sent after someone is added to a group and committed, with
+    ``workgroup``, ``user`` and ``role``. A receiver may tell them (a mail)
+    or give them what the group has (a folder on the machines).
+
+``workgroup-member-removed``
+    Sent after someone leaves a group, with ``workgroup`` and ``user``.
+
+A receiver that fails never undoes the change.
 """
-Signals for splent_feature_workgroups.
 
-Use ``define_signal`` to declare signals this feature emits.
-Use ``connect_signal`` to listen to signals from other features.
+from splent_framework.signals.signal_utils import connect_signal, define_signal
 
-Examples::
+from splent_io.splent_feature_workgroups.models import WorkgroupMember
 
-    # Define a signal (this feature emits it):
-    from splent_framework.signals.signal_utils import define_signal
-    item_created = define_signal("item-created", "splent_feature_workgroups")
+member_added = define_signal("workgroup-member-added", "splent_feature_workgroups")
+member_removed = define_signal("workgroup-member-removed", "splent_feature_workgroups")
 
-    # Connect to a signal from another feature:
-    from splent_framework.signals.signal_utils import connect_signal
 
-    @connect_signal("user-registered", "splent_feature_workgroups")
-    def on_user_registered(sender, user, **kwargs):
-        pass
-"""
+@connect_signal("user-deleting", "splent_feature_workgroups")
+def on_user_deleting(sender, user, session, **kwargs):
+    """An account that goes leaves its groups (the groups stay)."""
+    with session.no_autoflush:
+        for m in session.query(WorkgroupMember).filter_by(user_id=user.id).all():
+            session.delete(m)

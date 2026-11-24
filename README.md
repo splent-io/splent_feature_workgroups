@@ -1,32 +1,22 @@
 # splent_feature_workgroups
 
-The `workgroups` feature of a [SPLENT](https://splent.io) product line.
+Workgroups: people who work on the same thing.
 
-A SPLENT feature is a Python package that a product composes with others:
-its models, routes, services, templates and hooks are registered when the
-product starts. What this feature provides and requires is listed in the
-`[tool.splent.contract]` section of `pyproject.toml`, which
-`splent feature:contract --write` keeps in sync with the source.
+- An administrator makes a group (**Administration → Workgroups**) and names
+  its lead by the address of their account.
+- The leads add and take out people, and change who leads; a group never runs
+  out of leads. Anyone may leave a group.
+- **Account → My groups** lists the groups a person is in; each group has a
+  page with its people.
 
-## Use it in a product
+## For other features
 
-```bash
-splent feature:add splent_feature_workgroups
-```
+- `WorkgroupsService().groups_of(user)`: the groups a person is in.
+- `register_group_section(render, order=100)`: `render(group, viewer)` returns
+  HTML to show on the group's page (what the group shares: a folder of data,
+  an environment), or nothing.
+- Signals `workgroup-member-added` (`workgroup`, `user`, `role`) and
+  `workgroup-member-removed` (`workgroup`, `user`).
 
-## Develop
-
-```bash
-splent feature:test splent_feature_workgroups
-splent feature:contract splent_feature_workgroups
-```
-
-## Release
-
-```bash
-splent feature:release splent_feature_workgroups --dry-run --bump patch
-splent feature:release splent_feature_workgroups
-```
-
-The first command rehearses the release and changes nothing. The second
-publishes it to the git forge and to PyPI, and a PyPI version is permanent.
+The group's short name (`slug`) never changes: other features name things
+after it.
