@@ -258,7 +258,7 @@ msgstr ""
 "añadir y quitar gente."
 
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/group.html:62
-msgid "Address"
+msgid "Email address"
 msgstr "Correo"
 
 #: src/splent_io/splent_feature_workgroups/templates/workgroups/group.html:71

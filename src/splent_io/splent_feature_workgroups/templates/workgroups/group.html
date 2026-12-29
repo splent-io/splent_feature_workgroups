@@ -59,7 +59,7 @@
 <form method="POST" action="{{ url_for('workgroups.add_member', slug=group.slug) }}" class="row g-2 align-items-end mb-5" style="max-width: 44rem">
     {{ action_form.csrf_token }}
     <div class="col-sm-7">
-        <label class="form-label fw-semibold small" for="wg-email">{{ _('Address') }}</label>
+        <label class="form-label fw-semibold small" for="wg-email">{{ _('Email address') }}</label>
         <input class="form-control" type="email" id="wg-email" name="email" required autocomplete="off" placeholder="nombre@us.es">
     </div>
     <div class="col-sm-3">
